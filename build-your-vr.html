@@ -1,0 +1,1483 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صناعة نظارة الواقع الافتراضي | VR EDU LAB</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+    --bg:#070b19;
+    --card:#101a32;
+    --blue:#48caff;
+    --purple:#9b6cff;
+    --white:#f4f7ff;
+    --muted:#aab7d1;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Cairo',sans-serif;
+    overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit;}
+
+/* HEADER */
+header{
+    min-height:85px;
+    padding:15px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:1px solid #243353;
+    background:rgba(7,11,25,.92);
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    color:var(--blue);
+    direction:ltr;
+}
+
+.logo span{color:white;}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    align-items:center;
+}
+
+nav a{
+    font-size:13px;
+    color:#c5d0e8;
+    transition:.3s;
+}
+
+nav a:hover{color:var(--blue);}
+
+/* HERO */
+.hero{
+    min-height:590px;
+    padding:75px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:45px;
+    background:
+        radial-gradient(circle at 15% 30%,#142d57 0,transparent 35%),
+        radial-gradient(circle at 85% 80%,#27134b 0,transparent 35%);
+}
+
+.hero-content{
+    flex:1;
+    max-width:650px;
+}
+
+.tag{
+    display:inline-block;
+    border:1px solid #368ac2;
+    color:var(--blue);
+    padding:8px 18px;
+    border-radius:30px;
+    margin-bottom:25px;
+    font-size:13px;
+}
+
+.hero h1{
+    font-size:clamp(35px,6vw,68px);
+    line-height:1.5;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--blue);
+    text-shadow:0 0 25px #268edb;
+}
+
+.hero p{
+    max-width:700px;
+    color:var(--muted);
+    font-size:17px;
+    line-height:2.1;
+}
+
+.button{
+    display:inline-block;
+    margin-top:30px;
+    background:linear-gradient(100deg,#168bd9,#8058e9);
+    padding:14px 28px;
+    border-radius:12px;
+    font-weight:bold;
+    box-shadow:0 0 25px #2767bb55;
+    transition:.3s;
+}
+
+.button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 35px #368bff88;
+}
+
+/* HERO VISUAL */
+.hero-visual{
+    flex:1;
+    max-width:500px;
+    min-width:280px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-art{
+    width:100%;
+    max-width:480px;
+    overflow:visible;
+    filter:drop-shadow(0 0 30px #368bff35);
+    animation:floatVR 4s ease-in-out infinite;
+}
+
+@keyframes floatVR{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-13px);}
+}
+
+.art-glow{
+    animation:glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse{
+    0%,100%{opacity:.35;}
+    50%{opacity:.85;}
+}
+
+.art-arrow{
+    stroke-dasharray:8 10;
+    animation:arrowMove 2s linear infinite;
+}
+
+@keyframes arrowMove{
+    to{stroke-dashoffset:-36;}
+}
+
+.art-particle{
+    animation:particleFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes particleFloat{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+/* SECTIONS */
+section{padding:85px 8%;}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title span{
+    color:var(--blue);
+    font-size:14px;
+}
+
+.section-title h2{
+    font-size:clamp(27px,4vw,42px);
+    margin:12px 0;
+}
+
+.section-title p{
+    color:var(--muted);
+    line-height:2;
+    max-width:750px;
+    margin:auto;
+}
+
+/* VR LAB */
+.lab-section{
+    background:linear-gradient(180deg,#0a1022,#0d1630);
+}
+
+.lab-container{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:30px;
+    align-items:start;
+}
+
+.vr-image-area{
+    position:relative;
+    background:radial-gradient(circle at 50% 45%,#1b3765,#0b132b 72%);
+    border:1px solid #315b91;
+    border-radius:25px;
+    padding:14px;
+    box-shadow:0 0 45px #267bca20;
+    overflow:hidden;
+}
+
+.vr-stage{
+    width:100%;
+    aspect-ratio:1040/950;
+    max-height:640px;
+    margin:auto;
+    touch-action:pan-y;
+    cursor:default;
+}
+
+.vr-stage.zoomed{
+    touch-action:none;
+    cursor:grab;
+}
+
+.vr-stage.dragging{cursor:grabbing;}
+
+.vr-svg{
+    width:100%;
+    height:100%;
+    display:block;
+    overflow:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+.zoom-tools{
+    position:absolute;
+    top:16px;
+    left:16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    z-index:3;
+    direction:ltr;
+}
+
+.zoom-tools button{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    border:1px solid #3a6aa8;
+    background:#0e1a35cc;
+    color:var(--blue);
+    font:700 20px 'Cairo',sans-serif;
+    cursor:pointer;
+    backdrop-filter:blur(8px);
+    transition:.25s;
+}
+
+.zoom-tools button:hover,
+.zoom-tools button:focus-visible{
+    background:#17305c;
+    box-shadow:0 0 18px #48caff55;
+    outline:none;
+}
+
+.zoom-hint{
+    position:absolute;
+    bottom:14px;
+    right:18px;
+    font-size:12px;
+    color:#8fa3c8;
+    z-index:3;
+}
+
+/* PARTS */
+.part{
+    stroke-linejoin:round;
+    transition:filter .3s,stroke .3s;
+}
+
+.part.active{
+    stroke:#48caff!important;
+    stroke-width:6!important;
+    filter:url(#neon);
+}
+
+.hs{cursor:pointer;}
+
+.hs .ring{
+    fill:#48caff22;
+    stroke:#48caff;
+    stroke-width:2.5;
+    animation:pulse 1.8s infinite;
+}
+
+.hs .dot{
+    fill:#55d8ff;
+    stroke:#fff;
+    stroke-width:3;
+    transition:.25s;
+}
+
+.hs:hover .dot,
+.hs:focus-visible .dot{fill:#a8ffdf;}
+
+.hs.active .dot{fill:#b995ff;}
+
+.hs.active .ring{
+    stroke:#9b6cff;
+    fill:#9b6cff33;
+}
+
+.hs:focus{outline:none;}
+
+@keyframes pulse{
+    50%{opacity:.3;}
+}
+
+/* INFO CARD */
+.lab-info{
+    background:var(--card);
+    border:1px solid #304a79;
+    border-radius:22px;
+    padding:30px;
+    min-height:260px;
+    position:sticky;
+    top:110px;
+    box-shadow:0 0 35px #6a4cff14;
+}
+
+.lab-info .number{
+    color:var(--blue);
+    font-size:13px;
+}
+
+.lab-info h3{
+    margin:15px 0;
+    color:var(--blue);
+    font-size:25px;
+}
+
+.lab-info p{
+    line-height:2.1;
+    color:#c3cee4;
+}
+
+.lab-info.show{
+    animation:cardIn .35s ease;
+    border-color:#48caff88;
+}
+
+@keyframes cardIn{
+    from{opacity:.2;transform:translateY(8px);}
+    to{opacity:1;transform:none;}
+}
+
+.lab-instruction{
+    margin-top:20px;
+    color:#899bbd;
+    font-size:13px;
+}
+
+/* MATERIALS */
+.materials-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:20px;
+}
+
+.material-card{
+    background:var(--card);
+    padding:25px;
+    border:1px solid #263e65;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.material-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--blue);
+    box-shadow:0 10px 35px #238de322;
+}
+
+.material-card .icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.material-card h3{
+    color:var(--blue);
+    margin-bottom:10px;
+}
+
+.material-card p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.9;
+}
+
+/* STEPS */
+.steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
+}
+
+.step{
+    background:linear-gradient(145deg,#14213e,#0d1429);
+    border:1px solid #2a426d;
+    border-radius:20px;
+    padding:27px;
+}
+
+.step-number{
+    width:45px;
+    height:45px;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(130deg,#159ee9,#8758ed);
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.step h3{
+    color:var(--blue);
+    margin-bottom:12px;
+}
+
+.step p{
+    color:var(--muted);
+    line-height:2;
+    font-size:14px;
+}
+
+/* VIDEO */
+.video-box{
+    max-width:900px;
+    margin:auto;
+    padding:15px;
+    border-radius:25px;
+    background:#111c35;
+    border:1px solid #315b91;
+}
+
+.video-box video{
+    width:100%;
+    display:block;
+    border-radius:15px;
+}
+
+/* FINAL */
+.final-box{
+    text-align:center;
+    background:radial-gradient(circle at center,#1b3765,#0b1021 75%);
+    border:1px solid #315b91;
+    border-radius:30px;
+    padding:65px 25px;
+}
+
+.final-box h2{
+    font-size:clamp(28px,4vw,43px);
+    margin-bottom:15px;
+}
+
+.final-box p{
+    color:var(--muted);
+    line-height:2;
+}
+
+/* FOOTER */
+footer{
+    padding:35px 7%;
+    text-align:center;
+    border-top:1px solid #253453;
+    color:#8798b8;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+
+    header{flex-direction:column;}
+
+    nav{justify-content:center;}
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:70px 7%;
+    }
+
+    .hero-content{max-width:750px;}
+
+    .hero-visual{
+        width:100%;
+        max-width:420px;
+    }
+
+    .lab-container{grid-template-columns:1fr;}
+
+    .lab-info{position:static;}
+
+    .hero{min-height:450px;}
+}
+
+@media(max-width:500px){
+
+    section{padding:60px 5%;}
+
+    .hero{padding:65px 6%;}
+
+    nav{gap:10px;}
+
+    nav a{font-size:11px;}
+
+    .hero-visual{min-width:0;}
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .hs .ring,
+    .lab-info.show,
+    .hero-art,
+    .art-glow,
+    .art-arrow,
+    .art-particle{
+        animation:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VR <span>EDU LAB</span></div>
+
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="innovation.html">ابتكارنا</a>
+        <a href="build-your-vr.html">صناعة النظارة</a>
+        <a href="vr-experience.html">التجربة الافتراضية</a>
+        <a href="science-worlds.html">عوالم العلوم</a>
+        <a href="think-and-discover.html">فكّر واكتشف</a>
+        <a href="cost-revolution.html">ثورة التكلفة</a>
+        <a href="research-impact.html">البحث والأثر</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">BUILD YOUR VR EXPERIENCE</div>
+
+        <h1>
+            من فكرة بسيطة<br>
+            إلى <span>ابتكار تعليمي</span>
+        </h1>
+
+        <p>
+            نأخذك في رحلة لاكتشاف كيفية صناعة نموذج نظارة واقع افتراضي
+            باستعمال مواد بسيطة ومتاحة، وتحويل فكرة إبداعية إلى
+            وسيلة تعليمية تفتح آفاقاً جديدة للتعلّم والاستكشاف.
+        </p>
+
+        <a href="#vr-lab" class="button">اكتشف مكوّنات النظارة</a>
+
+    </div>
+
+    <!-- الرسم التوضيحي الجديد -->
+    <div class="hero-visual">
+
+        <svg class="hero-art"
+             viewBox="0 0 520 430"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="تحول الهاتف الذكي إلى نظارة واقع افتراضي">
+
+            <defs>
+
+                <linearGradient id="phoneGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#244b7c"/>
+                    <stop offset="100%" stop-color="#101a32"/>
+                </linearGradient>
+
+                <linearGradient id="vrGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#d5b88e"/>
+                    <stop offset="100%" stop-color="#94704a"/>
+                </linearGradient>
+
+                <linearGradient id="lensGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#8eeaff"/>
+                    <stop offset="50%" stop-color="#477dbd"/>
+                    <stop offset="100%" stop-color="#172c55"/>
+                </linearGradient>
+
+                <linearGradient id="arrowGradient">
+                    <stop offset="0%" stop-color="#48caff"/>
+                    <stop offset="100%" stop-color="#a276ff"/>
+                </linearGradient>
+
+                <filter id="heroGlow">
+                    <feGaussianBlur stdDeviation="9"/>
+                </filter>
+
+                <filter id="phoneShadow">
+                    <feDropShadow dx="0" dy="12" stdDeviation="12"
+                                  flood-color="#000" flood-opacity=".5"/>
+                </filter>
+
+            </defs>
+
+            <!-- الخلفية الضوئية -->
+            <circle cx="265" cy="210" r="175"
+                    fill="#247bdb" opacity=".08"/>
+
+            <circle class="art-glow" cx="265" cy="210" r="135"
+                    fill="none" stroke="#48caff"
+                    stroke-width="1.5" opacity=".4"/>
+
+            <circle cx="265" cy="210" r="165"
+                    fill="none" stroke="#9b6cff"
+                    stroke-width="1" stroke-dasharray="5 12"
+                    opacity=".4"/>
+
+            <!-- الهاتف -->
+            <g transform="translate(35 110) rotate(-8 65 105)"
+               filter="url(#phoneShadow)">
+
+                <rect x="0" y="0" width="130" height="220"
+                      rx="19" fill="#080d1a"
+                      stroke="#48caff" stroke-width="3"/>
+
+                <rect x="8" y="10" width="114" height="198"
+                      rx="13" fill="url(#phoneGradient)"/>
+
+                <rect x="17" y="28" width="96" height="160"
+                      rx="7" fill="#142c4e"/>
+
+                <!-- صورة رقمية على الشاشة -->
+                <circle cx="65" cy="85" r="29"
+                        fill="#48caff" opacity=".15"/>
+
+                <path d="M17 150 L49 110 L75 137 L93 116 L113 150 V188 H17 Z"
+                      fill="#29669a" opacity=".8"/>
+
+                <path d="M17 168 L51 140 L76 161 L99 135 L113 151 V188 H17 Z"
+                      fill="#795bc0" opacity=".65"/>
+
+                <circle cx="65" cy="198" r="4" fill="#7f8ba6"/>
+
+                <text x="65" y="65"
+                      text-anchor="middle"
+                      font-family="Cairo,sans-serif"
+                      font-size="12"
+                      font-weight="bold"
+                      fill="#d9f5ff">VR</text>
+
+            </g>
+
+            <!-- أسهم التحول -->
+            <g fill="none" stroke="url(#arrowGradient)"
+               stroke-width="4" stroke-linecap="round">
+
+                <path class="art-arrow"
+                      d="M180 180 C220 130 270 130 315 175"/>
+
+                <path d="M302 160 L316 176 L295 178"
+                      stroke="#9b6cff"/>
+
+            </g>
+
+            <!-- نقاط التحول -->
+            <g class="art-particle">
+                <circle cx="220" cy="120" r="4" fill="#48caff"/>
+                <circle cx="255" cy="105" r="3" fill="#9b6cff"/>
+                <circle cx="286" cy="125" r="5" fill="#48caff"/>
+            </g>
+
+            <!-- النظارة -->
+            <g transform="translate(290 155)"
+               filter="url(#phoneShadow)">
+
+                <!-- الشريط الخلفي -->
+                <path d="M20 65 C-5 45 -15 100 15 125
+                         M185 65 C215 45 225 100 190 125"
+                      fill="none" stroke="#aeb9d2"
+                      stroke-width="13" stroke-linecap="round"/>
+
+                <!-- الهيكل -->
+                <path d="M5 38 Q10 12 40 12 H165
+                         Q195 12 200 38 L187 110
+                         Q182 128 160 128 H43
+                         Q20 128 15 110 Z"
+                      fill="url(#vrGradient)"
+                      stroke="#e1c49b" stroke-width="3"/>
+
+                <!-- الوجه الأمامي -->
+                <path d="M22 48 Q27 32 48 32 H157
+                         Q179 32 183 48 L175 99
+                         Q172 111 155 111 H48
+                         Q32 111 29 99 Z"
+                      fill="#17233d"
+                      stroke="#7d674b" stroke-width="3"/>
+
+                <!-- العدسة الأولى -->
+                <circle cx="72" cy="72" r="28"
+                        fill="#080e1d"
+                        stroke="#48caff" stroke-width="3"/>
+
+                <circle cx="72" cy="72" r="20"
+                        fill="url(#lensGradient)"/>
+
+                <ellipse cx="65" cy="63" rx="9" ry="5"
+                         fill="#fff" opacity=".45"/>
+
+                <!-- العدسة الثانية -->
+                <circle cx="135" cy="72" r="28"
+                        fill="#080e1d"
+                        stroke="#48caff" stroke-width="3"/>
+
+                <circle cx="135" cy="72" r="20"
+                        fill="url(#lensGradient)"/>
+
+                <ellipse cx="128" cy="63" rx="9" ry="5"
+                         fill="#fff" opacity=".45"/>
+
+                <!-- فتحة الأنف -->
+                <path d="M95 112 Q103 98 111 112"
+                      fill="none" stroke="#59432e"
+                      stroke-width="5" stroke-linecap="round"/>
+
+                <!-- شعار -->
+                <text x="103" y="23"
+                      text-anchor="middle"
+                      font-family="Cairo,sans-serif"
+                      font-size="10"
+                      font-weight="bold"
+                      fill="#fff">VR</text>
+
+            </g>
+
+            <!-- تسميات العناصر -->
+            <g font-family="Cairo,sans-serif"
+               font-size="15"
+               font-weight="bold"
+               text-anchor="middle">
+
+                <text x="100" y="365" fill="#48caff">
+                    الهاتف الذكي
+                </text>
+
+                <text x="390" y="365" fill="#b995ff">
+                    نظارة الواقع الافتراضي
+                </text>
+
+            </g>
+
+            <!-- نقاط زخرفية -->
+            <g fill="#48caff">
+                <circle class="art-particle" cx="35" cy="65" r="3"/>
+                <circle class="art-particle" cx="470" cy="75" r="4"/>
+                <circle class="art-particle" cx="460" cy="300" r="3"/>
+                <circle class="art-particle" cx="235" cy="350" r="3"/>
+            </g>
+
+        </svg>
+
+    </div>
+
+</div>
+
+
+<section class="lab-section" id="vr-lab">
+
+    <div class="section-title">
+        <span>INTERACTIVE VR LAB</span>
+        <h2>اكتشف نظارتنا من الداخل</h2>
+        <p>
+            تعرّف على المكوّنات الأساسية لنموذجنا من خلال الرسم التفاعلي.
+            اضغط على النقاط المضيئة لاكتشاف وظيفة كل جزء.
+        </p>
+    </div>
+
+    <div class="lab-container">
+
+        <div class="vr-image-area">
+
+            <div class="zoom-tools">
+                <button type="button" id="zoom-in" aria-label="تكبير">+</button>
+                <button type="button" id="zoom-out" aria-label="تصغير">−</button>
+                <button type="button" id="zoom-reset" aria-label="إعادة الضبط">⟲</button>
+            </div>
+
+            <div class="vr-stage" id="stage">
+
+            <svg class="vr-svg" id="vr-svg" viewBox="-10 70 1040 950"
+                 xmlns="http://www.w3.org/2000/svg" role="img"
+                 aria-label="نظارة الواقع الافتراضي الكرتونية من جهة العينين">
+
+                <defs>
+                    <linearGradient id="kraftLight" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d4b283"/>
+                        <stop offset="100%" stop-color="#b08c5e"/>
+                    </linearGradient>
+                    <linearGradient id="kraftMid" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#c29d6d"/>
+                        <stop offset="100%" stop-color="#a07c50"/>
+                    </linearGradient>
+                    <linearGradient id="kraftSide" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#a98557"/>
+                        <stop offset="100%" stop-color="#c8a577"/>
+                    </linearGradient>
+                    <linearGradient id="kraftSideR" x1="1" y1="0" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#a98557"/>
+                        <stop offset="100%" stop-color="#c8a577"/>
+                    </linearGradient>
+                    <radialGradient id="lens" cx=".4" cy=".35">
+                        <stop offset="0%" stop-color="#e9e2f5"/>
+                        <stop offset="45%" stop-color="#a9b9c9"/>
+                        <stop offset="100%" stop-color="#5b5f78"/>
+                    </radialGradient>
+                    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="7" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+                        <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".45"/>
+                    </filter>
+                </defs>
+
+                <g id="viewport-content">
+
+                <ellipse cx="500" cy="925" rx="470" ry="40" fill="#48caff" opacity=".07"/>
+
+                <g filter="url(#shadow)">
+
+                <path id="p-base" class="part" fill="url(#kraftLight)" stroke="#7a5a37" stroke-width="3"
+                      d="M125 525 L812 520 L925 760 L30 748 Z"/>
+
+                <path d="M140 683 Q300 540 428 506 Q480 492 545 518 Q700 610 880 738"
+                      fill="none" stroke="#7a5a37" stroke-width="7" stroke-linecap="round"/>
+
+                <path d="M140 683 Q300 540 428 506 Q480 492 545 518 Q700 610 880 738"
+                      fill="none" stroke="#e2c89f" stroke-width="2.5" stroke-dasharray="3 5"/>
+
+                <path id="p-plate" class="part" fill="url(#kraftMid)" stroke="#7a5a37" stroke-width="3"
+                      d="M105 205 Q480 160 835 205 L835 525 L552 520 Q548 440 520 410 Q480 388 430 408 Q395 440 385 520 L105 525 Z"/>
+
+                <path id="p-nose" class="part" fill="#2a1f14" fill-opacity=".85" stroke="#4a3822" stroke-width="5"
+                      d="M385 520 Q395 440 430 408 Q480 388 520 410 Q548 440 552 520 Z"/>
+
+                <path d="M410 520 Q420 455 448 428 Q482 412 505 430 Q530 455 535 520 Z" fill="#b08c5e" opacity=".55"/>
+
+                <path id="p-left" class="part" fill="url(#kraftSide)" stroke="#6f5233" stroke-width="3"
+                      d="M0 290 L98 160 L125 530 L32 745 Z"/>
+
+                <path id="p-right" class="part" fill="url(#kraftSideR)" stroke="#6f5233" stroke-width="3"
+                      d="M848 180 L975 330 L920 765 L808 525 Z"/>
+
+                <path id="p-flap" class="part" fill="url(#kraftLight)" stroke="#6f5233" stroke-width="3"
+                      d="M110 165 L848 182 L910 278 Q480 140 45 272 Z"/>
+
+                <path d="M110 170 L846 187 L902 268 Q480 150 58 266" fill="none" stroke="#7a5a37" stroke-width="2" stroke-dasharray="2 4"/>
+
+                <path id="p-lid" class="part" fill="url(#kraftLight)" stroke="#6f5233" stroke-width="3"
+                      d="M95 130 L118 97 L800 112 L858 150 L850 172 L120 160 Z"/>
+
+                <text x="478" y="140" text-anchor="middle" font-family="Cairo,sans-serif" font-size="38"
+                      font-weight="800" fill="none" stroke="#8d6c43" stroke-width="2" letter-spacing="2"
+                      transform="skewX(-8)" style="transform-origin:478px 130px">VR</text>
+
+                <g id="p-lens-l" class="part" fill="none" stroke="none">
+                    <circle cx="295" cy="352" r="101" fill="#0c0c10"/>
+                    <circle cx="295" cy="352" r="80" fill="url(#lens)"/>
+                    <circle cx="295" cy="352" r="80" fill="none" stroke="#2a2a38" stroke-width="3"/>
+                    <circle cx="288" cy="398" r="6" fill="#fff" opacity=".8"/>
+                    <ellipse cx="262" cy="320" rx="28" ry="14" fill="#fff" opacity=".18" transform="rotate(-25 262 320)"/>
+                </g>
+
+                <g id="p-lens-r" class="part" fill="none" stroke="none">
+                    <circle cx="644" cy="353" r="99" fill="#0c0c10"/>
+                    <circle cx="644" cy="353" r="79" fill="url(#lens)"/>
+                    <circle cx="644" cy="353" r="79" fill="none" stroke="#2a2a38" stroke-width="3"/>
+                    <circle cx="637" cy="398" r="6" fill="#fff" opacity=".8"/>
+                    <ellipse cx="612" cy="321" rx="28" ry="14" fill="#fff" opacity=".18" transform="rotate(-25 612 321)"/>
+                </g>
+
+                </g>
+
+                <g id="p-strap" class="part" fill="none" stroke-linecap="round">
+                    <path d="M22 525 C-8 640 130 800 270 860 C380 920 450 985 478 975 C520 955 505 800 610 752 C730 705 880 725 985 665 C1008 620 985 565 925 545"
+                          stroke="#9aa3b8" stroke-width="34" opacity=".35" transform="translate(0 6)"/>
+
+                    <path d="M22 525 C-8 640 130 800 270 860 C380 920 450 985 478 975 C520 955 505 800 610 752 C730 705 880 725 985 665 C1008 620 985 565 925 545"
+                          stroke="#f1f3f8" stroke-width="30"/>
+
+                    <path d="M22 525 C-8 640 130 800 270 860 C380 920 450 985 478 975 C520 955 505 800 610 752 C730 705 880 725 985 665 C1008 620 985 565 925 545"
+                          stroke="#c7cddb" stroke-width="30" stroke-dasharray="1.5 7"/>
+                </g>
+
+                <ellipse id="p-eye-l" class="part" cx="47" cy="532" rx="13" ry="27" fill="#c8ccd3" stroke="#7d828c" stroke-width="4"/>
+                <ellipse cx="47" cy="532" rx="6" ry="17" fill="#6d6253"/>
+
+                <ellipse id="p-eye-r" class="part" cx="901" cy="540" rx="13" ry="27" fill="#c8ccd3" stroke="#7d828c" stroke-width="4"/>
+                <ellipse cx="901" cy="540" rx="6" ry="17" fill="#6d6253"/>
+
+                </g>
+
+                <g id="hotspots">
+
+                <g class="hs" tabindex="0" role="button" data-x="478" data-y="134" data-part="p-lid"
+                   data-title="الغطاء العلوي"
+                   data-description="لوح من الورق المقوّى يغطي الجزء العلوي من النظارة، ويظهر عليه شعار VR المنقوش على سطحه.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="478" data-y="215" data-part="p-flap"
+                   data-title="الطيّة العلوية المنحنية"
+                   data-description="قطعة من الورق المقوّى تحت الغطاء العلوي، لها حافة منحنية تؤطّر المساحة الموجودة فوق العدستين.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="295" data-y="352" data-part="p-lens-l"
+                   data-title="العدسة اليسرى"
+                   data-description="عدسة محاطة بإطار أسود، مثبّتة في اللوح الأمامي أمام العين اليسرى، وهي المكوّن البصري الذي ينظر منه المستخدم.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="644" data-y="353" data-part="p-lens-r"
+                   data-title="العدسة اليمنى"
+                   data-description="تقابل العين اليمنى وتعمل مع العدسة اليسرى، فتكون لكل عين عدسة خاصة بها.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="468" data-y="470" data-part="p-nose"
+                   data-title="فتحة الأنف"
+                   data-description="تجويف في أسفل اللوح الأمامي بين العدستين، يتّسع للأنف ليستقرّ الهيكل على الوجه بشكل مريح.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="190" data-y="470" data-part="p-plate"
+                   data-title="اللوح الأمامي الداخلي"
+                   data-description="اللوح المقوّى الذي تتوزّع عليه العدستان وفتحة الأنف، ويشكّل الواجهة الداخلية أمام العينين.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="60" data-y="400" data-part="p-left"
+                   data-title="الجدار الجانبي الأيسر"
+                   data-description="يشكّل الجانب الأيسر من الهيكل، ويحمل الحلقة المعدنية التي يتصل بها الشريط المطاطي.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="900" data-y="430" data-part="p-right"
+                   data-title="الجدار الجانبي الأيمن"
+                   data-description="يشكّل الجانب الأيمن من الهيكل، ويحمل الحلقة المعدنية التي يتصل بها الطرف الآخر من الشريط المطاطي.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="47" data-y="590" data-part="p-eye-l"
+                   data-title="الحلقة المعدنية اليسرى"
+                   data-description="حلقة معدنية مثبّتة في الجدار الجانبي الأيسر، يتصل بها طرف الشريط المطاطي.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="901" data-y="602" data-part="p-eye-r"
+                   data-title="الحلقة المعدنية اليمنى"
+                   data-description="حلقة معدنية مثبّتة في الجدار الجانبي الأيمن، يتصل بها الطرف الآخر من الشريط المطاطي.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="560" data-y="775" data-part="p-strap"
+                   data-title="الشريط المطاطي"
+                   data-description="شريط أبيض مرن يمتد بين جانبي النظارة، ويساعد على تثبيتها على الرأس أثناء الاستخدام.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                <g class="hs" tabindex="0" role="button" data-x="690" data-y="555" data-part="p-base"
+                   data-title="القاعدة السفلية"
+                   data-description="اللوح السفلي للهيكل، يمتد أسفل العدستين ويُكمل شكل الصندوق من الداخل، وله حافة أمامية منحنية.">
+                    <circle class="ring" r="24"/><circle class="dot" r="11"/>
+                </g>
+
+                </g>
+            </svg>
+
+            </div>
+
+            <div class="zoom-hint">اسحب للتحريك · عجلة الفأرة أو + / − للتكبير</div>
+
+        </div>
+
+        <div class="lab-info" id="lab-info" aria-live="polite">
+
+            <div class="number" id="part-number">INTERACTIVE DISCOVERY</div>
+
+            <h3 id="part-title">مرحباً بك في مختبرنا!</h3>
+
+            <p id="part-description">
+                اختر إحدى النقاط المضيئة الموجودة على الرسم
+                للتعرّف على مكوّنات النظارة ووظيفة كل جزء.
+            </p>
+
+            <div class="lab-instruction">
+                ● اضغط على النقاط المضيئة لبدء الاستكشاف
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <div class="section-title">
+        <span>OUR MATERIALS</span>
+        <h2>الأدوات والمواد المستعملة</h2>
+        <p>
+            اعتمدنا في صناعة النموذج على مجموعة من الأدوات
+            البسيطة والمواد المتاحة، مع توظيف الورق المقوّى
+            الرمادي بوصفه المادة الأساسية للهيكل.
+        </p>
+    </div>
+
+    <div class="materials-grid">
+
+        <div class="material-card">
+            <div class="icon">📦</div>
+            <h3>الورق المقوّى الرمادي</h3>
+            <p>المادة الأساسية لتشكيل هيكل النظارة.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">📄</div>
+            <h3>أوراق الرسم والأوراق العادية</h3>
+            <p>لإعداد الرسومات والتخطيطات اللازمة.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">✏️</div>
+            <h3>قلم الرصاص</h3>
+            <p>لتحديد القياسات ورسم أجزاء النموذج.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">✂️</div>
+            <h3>المقص</h3>
+            <p>لقص الأجزاء الورقية وفق الأشكال المحددة.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">📏</div>
+            <h3>المسطرة</h3>
+            <p>لضبط القياسات والخطوط.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">🔍</div>
+            <h3>العدسات</h3>
+            <p>المكوّن البصري الأساسي في النموذج.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">🧷</div>
+            <h3>الشريط اللاصق</h3>
+            <p>لتثبيت بعض أجزاء الهيكل.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">〰️</div>
+            <h3>الأشرطة المطاطية</h3>
+            <p>للمساعدة في تثبيت النظارة أثناء الاستخدام.</p>
+        </div>
+
+        <div class="material-card">
+            <div class="icon">🔧</div>
+            <h3>مسدس الغراء الساخن</h3>
+            <p>لتثبيت الأجزاء التي تتطلب لصقاً أكثر متانة.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <div class="section-title">
+        <span>CONSTRUCTION PROCESS</span>
+        <h2>رحلة صناعة النظارة</h2>
+        <p>
+            من اختيار المواد إلى تجميع الأجزاء،
+            ننتقل خطوة بخطوة نحو إنجاز نموذجنا.
+        </p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>إعداد المواد</h3>
+            <p>تجهيز الورق المقوّى والأدوات والعدسات اللازمة للعمل.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>رسم الأجزاء</h3>
+            <p>تحديد الأشكال والقياسات المطلوبة على الورق المقوّى.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>القص والتشكيل</h3>
+            <p>قص الأجزاء وإعدادها لتكوين هيكل النظارة.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">04</div>
+            <h3>تركيب المكوّنات</h3>
+            <p>تثبيت العدسات وتجميع الأجزاء وفق تصميم النموذج.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">05</div>
+            <h3>التثبيت والتجربة</h3>
+            <p>تثبيت الأجزاء والتحقق من ملاءمة النموذج للاستخدام.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <div class="section-title">
+        <span>WATCH THE PROCESS</span>
+        <h2>شاهد مراحل التصنيع</h2>
+        <p>
+            اكتشف كيف تحوّلت المواد البسيطة إلى نموذج
+            تعليمي قابل للاستخدام.
+        </p>
+    </div>
+
+    <div class="video-box">
+
+        <video controls preload="metadata">
+            <source src="making-vr.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <div class="final-box">
+
+        <h2>الابتكار لا يحتاج دائماً إلى تكلفة مرتفعة!</h2>
+
+        <p>
+            بفكرة بسيطة، ومواد متاحة، وإرادة للإبداع،
+            يمكننا بناء تجربة تعليمية جديدة.
+        </p>
+
+        <a href="vr-experience.html" class="button">
+            انتقل إلى التجربة الافتراضية
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <p>VR EDU LAB — ENTER THE WORLD OF LEARNING</p>
+
+    <p>مشروع تربوي يهدف إلى توظيف الواقع الافتراضي في تعليم العلوم.</p>
+
+</footer>
+
+
+<script>
+(function () {
+
+    var svg = document.getElementById("vr-svg");
+    var stage = document.getElementById("stage");
+    var card = document.getElementById("lab-info");
+
+    var spots = Array.prototype.slice.call(
+        document.querySelectorAll(".hs")
+    );
+
+    /* البطاقة التفاعلية */
+
+    function select(spot) {
+
+        spots.forEach(function (s) {
+            s.classList.remove("active");
+        });
+
+        document.querySelectorAll(".part.active").forEach(function (p) {
+            p.classList.remove("active");
+        });
+
+        spot.classList.add("active");
+
+        var part = document.getElementById(spot.dataset.part);
+
+        if (part) part.classList.add("active");
+
+        document.getElementById("part-number").textContent =
+            "COMPONENT " +
+            String(spots.indexOf(spot) + 1).padStart(2, "0") +
+            " / " +
+            String(spots.length).padStart(2, "0");
+
+        document.getElementById("part-title").textContent =
+            spot.dataset.title;
+
+        document.getElementById("part-description").textContent =
+            spot.dataset.description;
+
+        card.classList.remove("show");
+
+        void card.offsetWidth;
+
+        card.classList.add("show");
+    }
+
+    spots.forEach(function (spot) {
+
+        spot.addEventListener("click", function () {
+            if (!moved) select(spot);
+        });
+
+        spot.addEventListener("keydown", function (e) {
+
+            if (e.key === "Enter" || e.key === " ") {
+
+                e.preventDefault();
+
+                select(spot);
+            }
+
+        });
+
+    });
+
+
+    /* التكبير والتحريك */
+
+    var W = 1040;
+    var H = 950;
+    var X0 = -10;
+    var Y0 = 70;
+
+    var scale = 1;
+    var cx = X0 + W / 2;
+    var cy = Y0 + H / 2;
+
+    var MAX = 4;
+    var moved = false;
+
+    function clamp() {
+
+        var w = W / scale;
+        var h = H / scale;
+
+        cx = Math.min(
+            X0 + W - w / 2,
+            Math.max(X0 + w / 2, cx)
+        );
+
+        cy = Math.min(
+            Y0 + H - h / 2,
+            Math.max(Y0 + h / 2, cy)
+        );
+
+    }
+
+    function apply() {
+
+        clamp();
+
+        var w = W / scale;
+        var h = H / scale;
+
+        svg.setAttribute(
+            "viewBox",
+            (cx - w / 2) + " " +
+            (cy - h / 2) + " " +
+            w + " " + h
+        );
+
+        spots.forEach(function (s) {
+
+            s.setAttribute(
+                "transform",
+                "translate(" +
+                s.dataset.x + " " +
+                s.dataset.y + ") scale(" +
+                (1 / scale) + ")"
+            );
+
+        });
+
+        stage.classList.toggle("zoomed", scale > 1);
+
+    }
+
+    function zoomTo(next, px, py) {
+
+        next = Math.min(MAX, Math.max(1, next));
+
+        if (px === undefined) {
+            px = cx;
+            py = cy;
+        }
+
+        var k = scale / next;
+
+        cx = px - (px - cx) * k;
+        cy = py - (py - cy) * k;
+
+        scale = next;
+
+        apply();
+
+    }
+
+    function toSvg(e) {
+
+        var r = svg.getBoundingClientRect();
+
+        var w = W / scale;
+        var h = H / scale;
+
+        return {
+            x: cx - w / 2 + (e.clientX - r.left) / r.width * w,
+            y: cy - h / 2 + (e.clientY - r.top) / r.height * h
+        };
+
+    }
+
+    document.getElementById("zoom-in").onclick = function () {
+        zoomTo(scale * 1.4);
+    };
+
+    document.getElementById("zoom-out").onclick = function () {
+        zoomTo(scale / 1.4);
+    };
+
+    document.getElementById("zoom-reset").onclick = function () {
+
+        scale = 1;
+
+        cx = X0 + W / 2;
+        cy = Y0 + H / 2;
+
+        apply();
+
+    };
+
+    stage.addEventListener("wheel", function (e) {
+
+        e.preventDefault();
+
+        var p = toSvg(e);
+
+        zoomTo(
+            scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15),
+            p.x,
+            p.y
+        );
+
+    }, { passive: false });
+
+
+    var drag = null;
+
+    stage.addEventListener("pointerdown", function (e) {
+
+        if (scale <= 1) return;
+
+        drag = {
+            x: e.clientX,
+            y: e.clientY,
+            cx: cx,
+            cy: cy
+        };
+
+        moved = false;
+
+    });
+
+    window.addEventListener("pointermove", function (e) {
+
+        if (!drag) return;
+
+        var dx = e.clientX - drag.x;
+        var dy = e.clientY - drag.y;
+
+        if (Math.abs(dx) + Math.abs(dy) > 5) {
+
+            moved = true;
+
+            stage.classList.add("dragging");
+
+        }
+
+        if (!moved) return;
+
+        var r = svg.getBoundingClientRect();
+
+        cx = drag.cx - dx / r.width * (W / scale);
+
+        cy = drag.cy - dy / r.height * (H / scale);
+
+        apply();
+
+    });
+
+    window.addEventListener("pointerup", function () {
+
+        drag = null;
+
+        stage.classList.remove("dragging");
+
+        setTimeout(function () {
+            moved = false;
+        }, 0);
+
+    });
+
+    apply();
+
+})();
+</script>
+
+</body>
+</html>
+```

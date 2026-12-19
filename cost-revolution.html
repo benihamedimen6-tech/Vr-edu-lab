@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>COST REVOLUTION | VR EDU LAB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cyan:#00e5ff;
+    --blue:#3978ff;
+    --purple:#a855f7;
+    --pink:#ff4fd8;
+    --green:#42f5bd;
+    --gold:#ffc857;
+    --dark:#050817;
+    --muted:#b9c8e5;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:'Cairo',sans-serif;
+    background:var(--dark);
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(ellipse at 10% 15%,#10345b 0%,transparent 35%),
+    radial-gradient(ellipse at 90% 25%,#39144e 0%,transparent 35%),
+    radial-gradient(ellipse at 50% 100%,#063b42 0%,transparent 40%),
+    #050817;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.12;
+    background-image:
+    linear-gradient(rgba(0,229,255,.25) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.25) 1px,transparent 1px);
+    background-size:50px 50px;
+    pointer-events:none;
+}
+
+/* NAVIGATION */
+
+header {
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    padding:16px 6%;
+    background:rgba(5,8,23,.9);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(0,229,255,.2);
+}
+
+.navbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+    white-space:nowrap;
+    text-shadow:0 0 20px var(--cyan);
+}
+
+.logo span {
+    color:var(--cyan);
+}
+
+nav {
+    display:flex;
+    align-items:center;
+    gap:19px;
+}
+
+nav a {
+    text-decoration:none;
+    color:#dce8ff;
+    font-size:12px;
+    font-weight:900;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color:var(--cyan);
+    text-shadow:0 0 15px var(--cyan);
+}
+
+.nav-button {
+    padding:12px 20px;
+    border-radius:12px;
+    background:linear-gradient(120deg,var(--cyan),var(--purple));
+    color:#050817;
+    font-weight:900;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+/* HERO */
+
+.hero {
+    min-height:100vh;
+    padding:155px 8% 90px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:45px;
+}
+
+.hero-content {
+    animation:fadeUp 1s ease;
+}
+
+.eyebrow {
+    display:inline-block;
+    padding:11px 22px;
+    border:1px solid rgba(66,245,189,.5);
+    background:rgba(66,245,189,.08);
+    color:var(--green);
+    border-radius:50px;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.hero h1 {
+    font-size:clamp(48px,6vw,82px);
+    font-weight:900;
+    line-height:1.35;
+    margin-bottom:25px;
+}
+
+.gradient {
+    background:linear-gradient(90deg,var(--green),var(--cyan),#9b75ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p {
+    font-size:19px;
+    color:var(--muted);
+    line-height:2.2;
+    margin-bottom:35px;
+    max-width:650px;
+}
+
+.buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:210px;
+    padding:18px 27px;
+    border-radius:14px;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:900;
+    transition:.35s;
+    cursor:pointer;
+}
+
+.btn-primary {
+    color:#041019;
+    background:linear-gradient(110deg,var(--green),var(--cyan));
+    box-shadow:0 0 30px rgba(66,245,189,.25);
+    border:none;
+}
+
+.btn-outline {
+    color:white;
+    border:2px solid var(--purple);
+    background:rgba(168,85,247,.08);
+}
+
+.btn:hover {
+    transform:translateY(-7px);
+    box-shadow:0 0 35px rgba(0,229,255,.4);
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    min-height:440px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.orbit {
+    position:absolute;
+    width:370px;
+    height:370px;
+    border-radius:50%;
+    border:1px solid rgba(66,245,189,.4);
+    box-shadow:0 0 50px rgba(66,245,189,.12);
+    animation:rotate 20s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
+    content:"";
+    position:absolute;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 25px var(--green);
+}
+
+.orbit::before {
+    top:40px;
+    right:60px;
+}
+
+.orbit::after {
+    bottom:50px;
+    left:40px;
+    background:var(--cyan);
+    box-shadow:0 0 25px var(--cyan);
+}
+
+.money-card {
+    width:310px;
+    height:310px;
+    border-radius:35px;
+    background:linear-gradient(145deg,rgba(66,245,189,.16),rgba(57,120,255,.15));
+    border:1px solid rgba(66,245,189,.4);
+    box-shadow:0 0 65px rgba(66,245,189,.2);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+    animation:float 5s ease-in-out infinite;
+}
+
+.money-icon {
+    font-size:105px;
+    filter:drop-shadow(0 0 25px var(--green));
+}
+
+.money-card h3 {
+    color:var(--green);
+    font-size:25px;
+    margin-top:15px;
+}
+
+.money-card p {
+    font-size:14px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+/* GENERAL */
+
+section {
+    padding:100px 8%;
+}
+
+.section-head {
+    max-width:850px;
+    text-align:center;
+    margin:0 auto 60px;
+}
+
+.section-label {
+    color:var(--green);
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.section-head h2 {
+    font-size:clamp(32px,4vw,50px);
+    margin:15px 0;
+    font-weight:900;
+}
+
+.section-head p {
+    color:var(--muted);
+    font-size:18px;
+    line-height:2.1;
+}
+
+/* IDEA */
+
+.idea-box {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:center;
+    padding:45px;
+    border-radius:30px;
+    background:linear-gradient(120deg,rgba(66,245,189,.1),rgba(57,120,255,.1));
+    border:1px solid rgba(66,245,189,.25);
+}
+
+.idea-box h3 {
+    font-size:30px;
+    color:var(--green);
+    margin-bottom:20px;
+}
+
+.idea-box p {
+    font-size:17px;
+    color:#d2def5;
+    line-height:2.2;
+}
+
+.idea-visual {
+    min-height:250px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:115px;
+    background:radial-gradient(circle,rgba(66,245,189,.2),transparent 70%);
+    filter:drop-shadow(0 0 20px rgba(66,245,189,.3));
+}
+
+/* COMPARISON */
+
+.comparison {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.compare-card {
+    padding:38px 32px;
+    border-radius:27px;
+    background:rgba(15,25,49,.9);
+    border:1px solid rgba(255,255,255,.1);
+    transition:.35s;
+}
+
+.compare-card:hover {
+    transform:translateY(-10px);
+}
+
+.compare-card.professional {
+    border-color:rgba(255,79,216,.3);
+}
+
+.compare-card.ours {
+    border-color:rgba(66,245,189,.5);
+    box-shadow:0 0 35px rgba(66,245,189,.08);
+}
+
+.compare-icon {
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.compare-card h3 {
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.professional h3 {
+    color:var(--pink);
+}
+
+.ours h3 {
+    color:var(--green);
+}
+
+.compare-card p {
+    color:var(--muted);
+    line-height:2;
+    font-size:16px;
+}
+
+.compare-list {
+    list-style:none;
+    margin-top:25px;
+}
+
+.compare-list li {
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    color:#dce8ff;
+    line-height:1.8;
+}
+
+.compare-list li::before {
+    content:"✦";
+    color:var(--cyan);
+    margin-left:10px;
+}
+
+/* SAVINGS PILLARS */
+
+.pillars {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
+}
+
+.pillar {
+    padding:32px 27px;
+    border-radius:24px;
+    background:linear-gradient(145deg,#111d39,#101027);
+    border:1px solid rgba(66,245,189,.15);
+    transition:.35s;
+}
+
+.pillar:hover {
+    transform:translateY(-10px);
+    border-color:var(--green);
+    box-shadow:0 15px 40px rgba(66,245,189,.1);
+}
+
+.pillar-icon {
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.pillar h3 {
+    font-size:22px;
+    margin-bottom:13px;
+}
+
+.pillar p {
+    color:var(--muted);
+    line-height:2;
+    font-size:15px;
+}
+
+/* CALCULATOR */
+
+.calculator-wrapper {
+    padding:45px;
+    border-radius:32px;
+    background:
+    radial-gradient(circle at 100% 0%,rgba(66,245,189,.12),transparent 40%),
+    linear-gradient(145deg,#101b37,#15102c);
+    border:1px solid rgba(66,245,189,.35);
+    box-shadow:0 20px 70px rgba(0,0,0,.25);
+}
+
+.calculator-intro {
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.calculator-intro h3 {
+    font-size:30px;
+    color:var(--green);
+    margin-bottom:12px;
+}
+
+.calculator-intro p {
+    color:var(--muted);
+    line-height:2;
+}
+
+.inputs-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.input-group {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.input-group label {
+    color:#e3edff;
+    font-weight:800;
+    font-size:16px;
+}
+
+.input-group input {
+    width:100%;
+    padding:17px 18px;
+    border-radius:13px;
+    background:#080f23;
+    border:1px solid rgba(0,229,255,.25);
+    color:white;
+    font-family:inherit;
+    font-size:17px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus {
+    border-color:var(--green);
+    box-shadow:0 0 18px rgba(66,245,189,.15);
+}
+
+.currency-note {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:15px;
+}
+
+.calculate-button {
+    width:100%;
+    margin-top:30px;
+    padding:19px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(100deg,var(--green),var(--cyan));
+    color:#041019;
+    font-family:inherit;
+    font-size:19px;
+    font-weight:900;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.calculate-button:hover {
+    transform:translateY(-5px);
+    box-shadow:0 0 30px rgba(66,245,189,.35);
+}
+
+.result-box {
+    display:none;
+    margin-top:30px;
+    padding:30px;
+    border-radius:22px;
+    background:rgba(66,245,189,.08);
+    border:1px solid rgba(66,245,189,.4);
+    text-align:center;
+    animation:fadeUp .5s ease;
+}
+
+.result-box h4 {
+    font-size:22px;
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.total-price {
+    font-size:clamp(35px,5vw,55px);
+    font-weight:900;
+    color:white;
+    text-shadow:0 0 20px rgba(66,245,189,.3);
+    direction:ltr;
+}
+
+.result-box p {
+    color:var(--muted);
+    line-height:2;
+    margin-top:12px;
+}
+
+.reset-button {
+    margin-top:20px;
+    padding:12px 24px;
+    background:transparent;
+    color:var(--cyan);
+    border:1px solid var(--cyan);
+    border-radius:12px;
+    font-family:inherit;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* ECONOMIC VALUE */
+
+.value-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.value-card {
+    padding:32px 25px;
+    text-align:center;
+    background:rgba(16,26,53,.85);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    transition:.35s;
+}
+
+.value-card:hover {
+    border-color:var(--cyan);
+    transform:translateY(-8px);
+}
+
+.value-card .icon {
+    font-size:50px;
+    margin-bottom:18px;
+}
+
+.value-card h3 {
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+.value-card p {
+    color:var(--muted);
+    line-height:1.9;
+    font-size:15px;
+}
+
+/* IMPORTANT NOTE */
+
+.note {
+    padding:25px 30px;
+    border-radius:18px;
+    background:rgba(255,200,87,.07);
+    border:1px solid rgba(255,200,87,.35);
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    margin-top:35px;
+}
+
+.note-icon {
+    font-size:30px;
+}
+
+.note p {
+    color:#e8dfc9;
+    line-height:2;
+    font-size:14px;
+}
+
+/* FINAL */
+
+.final-box {
+    padding:75px 30px;
+    border-radius:35px;
+    text-align:center;
+    background:
+    radial-gradient(circle at 50% 0%,rgba(66,245,189,.2),transparent 60%),
+    linear-gradient(120deg,#101c3b,#1b1031);
+    border:1px solid rgba(66,245,189,.35);
+}
+
+.final-box h2 {
+    font-size:clamp(33px,5vw,53px);
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.final-box p {
+    color:var(--muted);
+    font-size:18px;
+    line-height:2;
+    max-width:750px;
+    margin:0 auto 30px;
+}
+
+/* FOOTER */
+
+footer {
+    padding:45px 8%;
+    text-align:center;
+    background:#030611;
+    border-top:1px solid rgba(66,245,189,.2);
+}
+
+.footer-logo {
+    color:var(--green);
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:12px;
+}
+
+footer p {
+    color:var(--muted);
+    line-height:2;
+    font-size:14px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-18px);}
+}
+
+@keyframes rotate {
+    from {transform:rotate(0deg);}
+    to {transform:rotate(360deg);}
+}
+
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(30px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .hero {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero p {
+        margin-right:auto;
+        margin-left:auto;
+    }
+
+    .buttons {
+        justify-content:center;
+    }
+
+    .pillars,
+    .value-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .idea-box {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+}
+
+@media(max-width:700px) {
+    header {
+        padding:14px 4%;
+    }
+
+    .navbar {
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav {
+        width:100%;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:11px;
+    }
+
+    nav a {
+        font-size:10px;
+    }
+
+    .nav-button {
+        display:none;
+    }
+
+    .hero {
+        padding-top:190px;
+    }
+
+    .hero-visual {
+        min-height:350px;
+    }
+
+    .orbit {
+        width:280px;
+        height:280px;
+    }
+
+    .money-card {
+        width:250px;
+        height:250px;
+    }
+
+    .money-icon {
+        font-size:80px;
+    }
+
+    .comparison,
+    .pillars,
+    .value-grid,
+    .inputs-grid {
+        grid-template-columns:1fr;
+    }
+
+    .calculator-wrapper {
+        padding:25px 18px;
+    }
+
+    section {
+        padding:75px 6%;
+    }
+
+    .btn {
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">VR <span>EDU</span> LAB</div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="innovation.html">INNOVATION</a>
+            <a href="build-your-vr.html">BUILD YOUR VR</a>
+            <a href="vr-experience.html">VR EXPERIENCE</a>
+            <a href="science-worlds.html">SCIENCE WORLDS</a>
+            <a href="research-impact.html">RESEARCH</a>
+        </nav>
+
+        <a href="build-your-vr.html" class="nav-button">اصنع نظارتك</a>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">✦ SMART INNOVATION • LOW COST ✦</div>
+
+        <h1>
+            ابتكار أكبر...<br>
+            <span class="gradient">بتكلفة أقل!</span>
+        </h1>
+
+        <p>
+            ماذا لو لم تكن التكنولوجيا المتقدمة حكراً على التجهيزات
+            باهظة الثمن؟ يقدم VR EDU LAB توجهاً مبتكراً يعتمد على
+            نموذج مبسط لنظارة الواقع الافتراضي، باستعمال مواد بسيطة
+            وهاتف ذكي، لاستكشاف إمكانات توظيف هذه التكنولوجيا في التعليم.
+        </p>
+
+        <div class="buttons">
+            <a href="#calculator" class="btn btn-primary">
+                احسب تكلفة نموذجك ✦
+            </a>
+
+            <a href="#difference" class="btn btn-outline">
+                اكتشف فلسفة المشروع
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="orbit"></div>
+
+        <div class="money-card">
+            <div class="money-icon">💡</div>
+            <h3>COST REVOLUTION</h3>
+            <p>قيمة الابتكار في بساطته</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section>
+
+    <div class="section-head">
+        <div class="section-label">THE POWER OF SIMPLE IDEAS</div>
+        <h2>هل يمكن للتكنولوجيا أن تصبح <span class="gradient">أقرب للجميع؟</span></h2>
+        <p>
+            أحياناً لا نحتاج إلى شراء تجهيزات معقدة حتى نبدأ الابتكار،
+            بل نحتاج إلى إعادة التفكير في كيفية توظيف الموارد المتاحة.
+        </p>
+    </div>
+
+    <div class="idea-box">
+
+        <div>
+            <h3>اقتصاد في الوسائل... وطموح في التوظيف</h3>
+
+            <p>
+                ينطلق المشروع من فكرة استثمار الهاتف الذكي ومواد بسيطة
+                لتصميم نموذج منخفض التكلفة لنظارة واقع افتراضي.
+                ولا يتمثل الهدف في منافسة الأجهزة الاحترافية من حيث
+                الإمكانات التقنية، بل في استكشاف إمكانية توفير وسيلة
+                تعليمية مبسطة تساعد على إدماج المحتويات البصرية
+                والغامرة في تدريس العلوم.
+            </p>
+        </div>
+
+        <div class="idea-visual">💎</div>
+
+    </div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section id="difference">
+
+    <div class="section-head">
+
+        <div class="section-label">A DIFFERENT APPROACH</div>
+
+        <h2>طريقتان... <span class="gradient">وهدف واحد!</span></h2>
+
+        <p>
+            يمكن تقديم تجربة الواقع الافتراضي من خلال تجهيزات مختلفة،
+            ويأتي مشروعنا ليقترح نموذجاً مبسطاً يستثمر الموارد المتاحة.
+        </p>
+
+    </div>
+
+    <div class="comparison">
+
+        <div class="compare-card professional">
+
+            <div class="compare-icon">🥽</div>
+
+            <h3>التجهيزات الاحترافية</h3>
+
+            <p>
+                تعتمد بعض حلول الواقع الافتراضي على أجهزة متخصصة
+                صُممت لتقديم تجارب غامرة بخصائص تقنية متقدمة.
+            </p>
+
+            <ul class="compare-list">
+                <li>أجهزة واقع افتراضي مخصصة.</li>
+                <li>خصائص تقنية تختلف حسب نوع الجهاز.</li>
+                <li>قد تتطلب تجهيزات وملحقات إضافية.</li>
+                <li>تختلف تكلفتها حسب الإمكانات والمواصفات.</li>
+            </ul>
+
+        </div>
+
+        <div class="compare-card ours">
+
+            <div class="compare-icon">📱</div>
+
+            <h3>نموذج VR EDU LAB</h3>
+
+            <p>
+                يعتمد المشروع على نموذج مبسط يوظّف الهاتف الذكي
+                مع هيكل مصنوع من مواد بسيطة وعدسات مناسبة.
+            </p>
+
+            <ul class="compare-list">
+                <li>استعمال الهاتف الذكي كمصدر للعرض.</li>
+                <li>هيكل مصنوع من مواد بسيطة.</li>
+                <li>الاستفادة من محتويات بصرية متوافقة.</li>
+                <li>التوجه نحو خفض تكلفة النموذج.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+        <div class="note-icon">💡</div>
+        <p>
+            <strong>ملاحظة:</strong>
+            هذه مقارنة في طبيعة الحلول والتجهيزات، وليست مقارنة
+            سعرية أو تقنية دقيقة بين أجهزة محددة. فخصائص النموذج
+            منخفض التكلفة تختلف عن خصائص أجهزة الواقع الافتراضي
+            الاحترافية.
+        </p>
+    </div>
+
+</section>
+
+<!-- SAVINGS PILLARS -->
+
+<section>
+
+    <div class="section-head">
+
+        <div class="section-label">THE ECONOMIC APPROACH</div>
+
+        <h2>أين تكمن <span class="gradient">القيمة الاقتصادية؟</span></h2>
+
+        <p>
+            يقوم التوجه الاقتصادي للمشروع على الاستفادة من الموارد
+            المتاحة وتبسيط عملية إعداد النموذج.
+        </p>
+
+    </div>
+
+    <div class="pillars">
+
+        <div class="pillar">
+            <div class="pillar-icon">📱</div>
+            <h3>إعادة توظيف الهاتف الذكي</h3>
+            <p>
+                الاستفادة من هاتف ذكي متاح لدى المستخدم بوصفه
+                وسيلة لعرض المحتويات البصرية، بدلاً من الاعتماد
+                على جهاز عرض مستقل داخل النموذج.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">♻️</div>
+            <h3>مواد بسيطة ومتاحة</h3>
+            <p>
+                تصميم الهيكل باستعمال مواد أولية بسيطة،
+                مع إمكانية الاستفادة من بعض المواد المعاد استعمالها
+                متى كانت مناسبة وآمنة.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">🛠️</div>
+            <h3>التصنيع الذاتي</h3>
+            <p>
+                إعداد النموذج من خلال مراحل تصميم وتجميع مبسطة،
+                بما يتيح التعرف على مكوناته وطريقة عمله.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">🎓</div>
+            <h3>توجيه الموارد نحو التعليم</h3>
+            <p>
+                توظيف النموذج في وضعيات تعليمية مختارة،
+                وربط المحتويات البصرية بالأهداف التعليمية
+                للدرس.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">🔄</div>
+            <h3>إمكانية إعادة الاستخدام</h3>
+            <p>
+                إمكانية استعمال النموذج في أكثر من وضعية تعليمية،
+                مع تغيير المحتوى المعروض وفق الموضوع المستهدف.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">🌍</div>
+            <h3>حل قابل للتكيّف</h3>
+            <p>
+                يمكن تكييف النموذج مع الموارد المتاحة
+                وطبيعة الأنشطة التعليمية وخصائص المتعلمين.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section id="calculator">
+
+    <div class="section-head">
+
+        <div class="section-label">INTERACTIVE COST CALCULATOR</div>
+
+        <h2>احسب تكلفة نموذجك <span class="gradient">بنفسك!</span></h2>
+
+        <p>
+            أدخل أسعار المواد التي استعملتها فعلياً،
+            واكتشف التكلفة الإجمالية التقديرية لنموذج النظارة.
+        </p>
+
+    </div>
+
+    <div class="calculator-wrapper">
+
+        <div class="calculator-intro">
+            <h3>حاسبة تكلفة VR EDU LAB</h3>
+            <p>
+                أدخل السعر بالدينار التونسي لكل مادة.
+                إذا لم تستعمل إحدى المواد، اترك قيمتها صفراً.
+            </p>
+        </div>
+
+        <div class="inputs-grid">
+
+            <div class="input-group">
+                <label for="cardboard">تكلفة الكرتون المقوّى (د.ت)</label>
+                <input type="number" id="cardboard" min="0" step="0.001" placeholder="أدخل السعر">
+            </div>
+
+            <div class="input-group">
+                <label for="lenses">تكلفة العدسات (د.ت)</label>
+                <input type="number" id="lenses" min="0" step="0.001" placeholder="أدخل السعر">
+            </div>
+
+            <div class="input-group">
+                <label for="glue">تكلفة مواد التثبيت (د.ت)</label>
+                <input type="number" id="glue" min="0" step="0.001" placeholder="أدخل السعر">
+            </div>
+
+            <div class="input-group">
+                <label for="other">تكلفة المواد الأخرى (د.ت)</label>
+                <input type="number" id="other" min="0" step="0.001" placeholder="أدخل السعر">
+            </div>
+
+        </div>
+
+        <p class="currency-note">
+            * لا تحتسب الحاسبة ثمن الهاتف الذكي أو الأدوات المعاد استعمالها
+            إلا إذا أضفت تكلفتها ضمن المواد الأخرى.
+        </p>
+
+        <button class="calculate-button" onclick="calculateCost()">
+            احسب التكلفة الإجمالية ✦
+        </button>
+
+        <div class="result-box" id="result">
+
+            <h4>التكلفة الإجمالية للمواد المدخلة</h4>
+
+            <div class="total-price" id="totalPrice">0.000 د.ت</div>
+
+            <p>
+                هذه نتيجة حسابية مبنية على الأسعار التي أدخلتها.
+                يمكنك تعديل القيم وإعادة الحساب في أي وقت.
+            </p>
+
+            <button class="reset-button" onclick="resetCalculator()">
+                إعادة تعيين الحاسبة
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATIONAL VALUE -->
+
+<section>
+
+    <div class="section-head">
+
+        <div class="section-label">BEYOND THE COST</div>
+
+        <h2>القيمة لا تُقاس بالسعر <span class="gradient">فقط!</span></h2>
+
+        <p>
+            تتجاوز أهمية المشروع الجانب الاقتصادي لتشمل أبعاداً
+            تربوية وتقنية وتنظيمية.
+        </p>
+
+    </div>
+
+    <div class="value-grid">
+
+        <div class="value-card">
+            <div class="icon">🧠</div>
+            <h3>قيمة معرفية</h3>
+            <p>
+                إتاحة محتويات بصرية يمكن توظيفها لمساعدة المتعلم
+                على تصور بعض المفاهيم العلمية المجردة.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🔬</div>
+            <h3>قيمة تعليمية</h3>
+            <p>
+                إثراء الأنشطة التعليمية بوسائل مشاهدة واستكشاف
+                مرتبطة بأهداف الدرس.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">💰</div>
+            <h3>قيمة اقتصادية</h3>
+            <p>
+                البحث عن بديل مبسط يحدّ من الحاجة إلى اقتناء
+                تجهيزات متخصصة مرتفعة التكلفة.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🧩</div>
+            <h3>قيمة ابتكارية</h3>
+            <p>
+                تحويل فكرة تقنية إلى نموذج تطبيقي قابل للتصميم
+                والتجريب والتطوير.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🤝</div>
+            <h3>قيمة تشاركية</h3>
+            <p>
+                إمكانية إشراك المتعلمين في أنشطة البناء
+                والاستكشاف والعمل الجماعي وفق شروط السلامة.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🌱</div>
+            <h3>قيمة بيئية</h3>
+            <p>
+                إمكانية توظيف بعض المواد القابلة لإعادة الاستعمال
+                في إعداد النموذج متى كانت ملائمة.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIMITATIONS -->
+
+<section>
+
+    <div class="section-head">
+
+        <div class="section-label">SMART AND REALISTIC</div>
+
+        <h2>ابتكار واقعي... <span class="gradient">بإمكانات واضحة</span></h2>
+
+        <p>
+            نجاح الحل منخفض التكلفة يرتبط أيضاً بفهم حدوده
+            التقنية ومتطلبات استعماله.
+        </p>
+
+    </div>
+
+    <div class="comparison">
+
+        <div class="compare-card ours">
+            <div class="compare-icon">✓</div>
+            <h3>ما يتيحه النموذج</h3>
+
+            <ul class="compare-list">
+                <li>عرض محتويات بصرية متوافقة مع الهاتف.</li>
+                <li>استعمال نموذج بسيط ومنخفض التكلفة.</li>
+                <li>إمكانية تغيير المحتويات المعروضة.</li>
+                <li>توظيفه في أنشطة تعليمية مختارة.</li>
+            </ul>
+        </div>
+
+        <div class="compare-card professional">
+            <div class="compare-icon">⚙️</div>
+            <h3>ما ينبغي مراعاته</h3>
+
+            <ul class="compare-list">
+                <li>جودة التجربة مرتبطة بالهاتف والعدسات.</li>
+                <li>ضرورة ملاءمة المحتوى لطريقة العرض.</li>
+                <li>النموذج لا يعادل الأجهزة الاحترافية.</li>
+                <li>ينبغي احترام شروط السلامة ومدة الاستخدام.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section>
+
+    <div class="final-box">
+
+        <div class="section-label">LESS COST • MORE POSSIBILITIES</div>
+
+        <h2>
+            التكنولوجيا ليست دائماً مسألة إمكانات ضخمة...
+            <span class="gradient">بل حسن توظيف ما نملك!</span>
+        </h2>
+
+        <p>
+            من خلال VR EDU LAB، نحاول إثبات أن التفكير الابتكاري
+            يمكن أن يبدأ من موارد بسيطة، وأن القيمة الحقيقية تكمن
+            في تحويل هذه الموارد إلى فرصة تعليمية جديدة.
+        </p>
+
+        <a href="research-impact.html" class="btn btn-primary">
+            اكتشف البحث والأثر التربوي ✦
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-logo">VR EDU LAB</div>
+
+    <p>ابتكار ذكي، تكلفة مبسطة، وآفاق تعليمية جديدة.</p>
+
+    <p>التكنولوجيا في خدمة المعرفة.</p>
+
+    <p style="margin-top:20px;font-size:12px;">
+        © 2026 VR EDU LAB — جميع الحقوق محفوظة
+    </p>
+
+</footer>
+
+<script>
+
+/* COST CALCULATOR */
+
+function calculateCost() {
+
+    const fields = [
+        "cardboard",
+        "lenses",
+        "glue",
+        "other"
+    ];
+
+    let total = 0;
+
+    for (const id of fields) {
+
+        const input = document.getElementById(id);
+
+        const value = input.value.trim() === ""
+            ? 0
+            : Number(input.value);
+
+        if (!Number.isFinite(value) || value < 0) {
+            alert("يرجى إدخال أسعار صحيحة وغير سالبة.");
+            input.focus();
+            return;
+        }
+
+        total += value;
+    }
+
+    document.getElementById("totalPrice").textContent =
+        total.toFixed(3) + " د.ت";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+function resetCalculator() {
+
+    const fields = [
+        "cardboard",
+        "lenses",
+        "glue",
+        "other"
+    ];
+
+    fields.forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    document.getElementById("result").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>

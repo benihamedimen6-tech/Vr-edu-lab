@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>INNOVATION | VR EDU LAB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cyan:#00e5ff;
+    --blue:#3978ff;
+    --purple:#a855f7;
+    --pink:#ff4fd8;
+    --green:#45f5bd;
+    --dark:#050817;
+    --white:#fff;
+    --muted:#b9c7e5;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:'Cairo',sans-serif;
+    color:white;
+    background:#050817;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(ellipse at 10% 15%,#102e59 0%,transparent 35%),
+    radial-gradient(ellipse at 90% 30%,#34104c 0%,transparent 38%),
+    radial-gradient(ellipse at 50% 100%,#092e42 0%,transparent 40%),
+    #050817;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.13;
+    background-image:
+    linear-gradient(rgba(0,229,255,.25) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.25) 1px,transparent 1px);
+    background-size:50px 50px;
+    pointer-events:none;
+}
+
+/* NAVIGATION */
+
+header {
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    padding:17px 6%;
+    background:rgba(5,8,23,.88);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(0,229,255,.2);
+}
+
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+    white-space:nowrap;
+    text-shadow:0 0 20px var(--cyan);
+}
+
+.logo span {
+    color:var(--cyan);
+}
+
+nav {
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+nav a {
+    color:#dce8ff;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:800;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color:var(--cyan);
+    text-shadow:0 0 15px var(--cyan);
+}
+
+.nav-btn {
+    padding:12px 22px;
+    border-radius:12px;
+    background:linear-gradient(120deg,var(--cyan),var(--purple));
+    color:#050817;
+    font-weight:900;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+/* HERO */
+
+.hero {
+    min-height:100vh;
+    padding:155px 8% 90px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:50px;
+}
+
+.hero-content {
+    animation:fadeUp 1s ease;
+}
+
+.top-label {
+    display:inline-block;
+    padding:11px 23px;
+    border-radius:50px;
+    border:1px solid rgba(0,229,255,.5);
+    color:var(--cyan);
+    background:rgba(0,229,255,.08);
+    font-weight:900;
+    letter-spacing:1px;
+    margin-bottom:28px;
+    box-shadow:0 0 25px rgba(0,229,255,.12);
+}
+
+.hero h1 {
+    font-size:clamp(48px,6vw,80px);
+    font-weight:900;
+    line-height:1.35;
+    margin-bottom:25px;
+}
+
+.gradient {
+    background:linear-gradient(90deg,var(--cyan),#7f7aff,var(--pink));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p {
+    color:var(--muted);
+    font-size:19px;
+    line-height:2.2;
+    max-width:650px;
+    margin-bottom:35px;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:17px;
+    flex-wrap:wrap;
+}
+
+.button {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:18px 30px;
+    min-width:210px;
+    border-radius:14px;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:900;
+    transition:.35s;
+}
+
+.button-primary {
+    background:linear-gradient(110deg,var(--cyan),#7774ff);
+    color:#050817;
+    box-shadow:0 0 30px rgba(0,229,255,.25);
+}
+
+.button-outline {
+    border:2px solid var(--purple);
+    color:white;
+    background:rgba(168,85,247,.08);
+}
+
+.button:hover {
+    transform:translateY(-7px);
+    box-shadow:0 0 35px rgba(0,229,255,.4);
+}
+
+/* INNOVATION VISUAL */
+
+.visual {
+    min-height:440px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.glow-circle {
+    width:380px;
+    height:380px;
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(0,229,255,.4);
+    box-shadow:
+    0 0 40px rgba(0,229,255,.15),
+    inset 0 0 50px rgba(168,85,247,.15);
+    animation:spin 20s linear infinite;
+}
+
+.glow-circle::before,
+.glow-circle::after {
+    content:"";
+    position:absolute;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 25px var(--cyan);
+}
+
+.glow-circle::before {
+    top:40px;
+    right:55px;
+}
+
+.glow-circle::after {
+    bottom:45px;
+    left:50px;
+    background:var(--pink);
+    box-shadow:0 0 25px var(--pink);
+}
+
+.innovation-core {
+    width:310px;
+    height:310px;
+    border-radius:35px;
+    background:linear-gradient(145deg,rgba(0,229,255,.15),rgba(168,85,247,.15));
+    border:1px solid rgba(0,229,255,.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    box-shadow:0 0 70px rgba(0,229,255,.18);
+    backdrop-filter:blur(15px);
+    animation:float 5s ease-in-out infinite;
+    position:relative;
+    z-index:2;
+}
+
+.core-icon {
+    font-size:110px;
+    filter:drop-shadow(0 0 25px var(--cyan));
+}
+
+.innovation-core h3 {
+    font-size:23px;
+    color:var(--cyan);
+    margin-top:12px;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding:100px 8%;
+}
+
+.section-head {
+    max-width:850px;
+    text-align:center;
+    margin:0 auto 65px;
+}
+
+.section-tag {
+    color:var(--cyan);
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.section-head h2 {
+    font-size:clamp(33px,4vw,50px);
+    font-weight:900;
+    margin:15px 0;
+}
+
+.section-head p {
+    color:var(--muted);
+    font-size:18px;
+    line-height:2.1;
+}
+
+/* THE CONCEPT */
+
+.concept {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:stretch;
+}
+
+.concept-main {
+    padding:45px;
+    border-radius:28px;
+    background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(57,120,255,.08));
+    border:1px solid rgba(0,229,255,.25);
+}
+
+.concept-main h3 {
+    color:var(--cyan);
+    font-size:29px;
+    margin-bottom:20px;
+}
+
+.concept-main p {
+    color:#d1def5;
+    font-size:18px;
+    line-height:2.2;
+}
+
+.concept-side {
+    display:grid;
+    gap:18px;
+}
+
+.concept-item {
+    padding:25px;
+    border-radius:20px;
+    background:rgba(18,26,51,.85);
+    border:1px solid rgba(168,85,247,.25);
+    display:flex;
+    gap:20px;
+    align-items:center;
+    transition:.3s;
+}
+
+.concept-item:hover {
+    transform:translateX(-8px);
+    border-color:var(--cyan);
+}
+
+.concept-item .icon {
+    font-size:40px;
+}
+
+.concept-item h4 {
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.concept-item p {
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* INNOVATION PILLARS */
+
+.pillars {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.pillar {
+    position:relative;
+    overflow:hidden;
+    padding:35px 30px;
+    border-radius:25px;
+    min-height:280px;
+    background:linear-gradient(145deg,#111c3a,#101027);
+    border:1px solid rgba(255,255,255,.09);
+    transition:.4s;
+}
+
+.pillar::after {
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:var(--cyan);
+    filter:blur(100px);
+    opacity:.12;
+    left:-70px;
+    bottom:-70px;
+}
+
+.pillar:nth-child(2)::after {
+    background:var(--pink);
+}
+
+.pillar:nth-child(3)::after {
+    background:var(--green);
+}
+
+.pillar:hover {
+    transform:translateY(-12px);
+    border-color:var(--cyan);
+    box-shadow:0 20px 50px rgba(0,229,255,.12);
+}
+
+.pillar-icon {
+    font-size:48px;
+    margin-bottom:22px;
+}
+
+.pillar h3 {
+    font-size:23px;
+    margin-bottom:15px;
+}
+
+.pillar p {
+    color:var(--muted);
+    font-size:16px;
+    line-height:2;
+}
+
+/* TRANSFORMATION */
+
+.transformation {
+    display:grid;
+    grid-template-columns:1fr 80px 1fr;
+    align-items:center;
+    gap:20px;
+}
+
+.transform-box {
+    padding:45px 30px;
+    border-radius:28px;
+    text-align:center;
+    min-height:290px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.old-way {
+    background:linear-gradient(145deg,rgba(255,79,216,.1),rgba(255,79,216,.03));
+    border:1px solid rgba(255,79,216,.3);
+}
+
+.new-way {
+    background:linear-gradient(145deg,rgba(0,229,255,.13),rgba(57,120,255,.04));
+    border:1px solid rgba(0,229,255,.4);
+    box-shadow:0 0 35px rgba(0,229,255,.08);
+}
+
+.transform-box .big-icon {
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.transform-box h3 {
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.transform-box p {
+    color:var(--muted);
+    line-height:2;
+}
+
+.transform-arrow {
+    font-size:45px;
+    color:var(--cyan);
+    text-shadow:0 0 20px var(--cyan);
+    text-align:center;
+}
+
+/* PROCESS */
+
+.process {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.process-card {
+    padding:30px 20px;
+    background:rgba(15,24,48,.9);
+    border:1px solid rgba(0,229,255,.17);
+    border-radius:22px;
+    text-align:center;
+    transition:.3s;
+}
+
+.process-card:hover {
+    transform:translateY(-10px);
+    border-color:var(--purple);
+}
+
+.process-number {
+    width:65px;
+    height:65px;
+    margin:0 auto 20px;
+    border-radius:20px;
+    background:linear-gradient(135deg,var(--cyan),var(--purple));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#050817;
+    font-size:25px;
+    font-weight:900;
+}
+
+.process-card h3 {
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.process-card p {
+    color:var(--muted);
+    line-height:1.9;
+    font-size:15px;
+}
+
+/* FINAL MESSAGE */
+
+.final-banner {
+    padding:75px 30px;
+    border-radius:35px;
+    text-align:center;
+    background:
+    radial-gradient(circle at 50% 0%,rgba(0,229,255,.2),transparent 60%),
+    linear-gradient(120deg,#101c3b,#1b1031);
+    border:1px solid rgba(0,229,255,.35);
+}
+
+.final-banner h2 {
+    font-size:clamp(33px,5vw,53px);
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.final-banner p {
+    color:var(--muted);
+    font-size:18px;
+    line-height:2;
+    max-width:750px;
+    margin:0 auto 30px;
+}
+
+/* FOOTER */
+
+footer {
+    padding:45px 8%;
+    text-align:center;
+    background:#030611;
+    border-top:1px solid rgba(0,229,255,.2);
+}
+
+.footer-logo {
+    font-size:30px;
+    font-weight:900;
+    color:var(--cyan);
+    margin-bottom:15px;
+}
+
+footer p {
+    color:var(--muted);
+    line-height:2;
+    font-size:14px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-18px);}
+}
+
+@keyframes spin {
+    from {transform:rotate(0);}
+    to {transform:rotate(360deg);}
+}
+
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(35px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    nav {gap:12px;}
+    nav a {font-size:11px;}
+    .hero {grid-template-columns:1fr;text-align:center;}
+    .hero p {margin-right:auto;margin-left:auto;}
+    .hero-buttons {justify-content:center;}
+    .pillars {grid-template-columns:repeat(2,1fr);}
+    .process {grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:700px) {
+    header {padding:15px 4%;}
+    .navbar {flex-wrap:wrap;justify-content:center;}
+    nav {width:100%;justify-content:center;flex-wrap:wrap;}
+    nav a {font-size:10px;}
+    .nav-btn {display:none;}
+    .hero {padding-top:190px;}
+    .visual {min-height:350px;}
+    .glow-circle {width:280px;height:280px;}
+    .innovation-core {width:235px;height:235px;}
+    .core-icon {font-size:80px;}
+    .concept {grid-template-columns:1fr;}
+    .pillars {grid-template-columns:1fr;}
+    .transformation {grid-template-columns:1fr;}
+    .transform-arrow {transform:rotate(-90deg);}
+    .process {grid-template-columns:1fr;}
+    section {padding:75px 6%;}
+    .button {width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">VR <span>EDU</span> LAB</div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="innovation.html" class="active">INNOVATION</a>
+            <a href="build-your-vr.html">BUILD YOUR VR</a>
+            <a href="vr-experience.html">VR EXPERIENCE</a>
+            <a href="science-worlds.html">SCIENCE WORLDS</a>
+            <a href="think-and-discover.html">THINK & DISCOVER</a>
+        </nav>
+
+        <a href="build-your-vr.html" class="nav-btn">اصنع نظارتك</a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="top-label">✦ مساحة الابتكار والتجديد ✦</div>
+
+        <h1>
+            لسنا بصدد صنع نظارة فقط...<br>
+            <span class="gradient">بل نعيد تصوّر التعلّم!</span>
+        </h1>
+
+        <p>
+            تبدأ الابتكارات الحقيقية من أفكار بسيطة، لكن أثرها يمكن أن يكون
+            كبيراً. من هنا جاءت فكرة VR EDU LAB: توظيف الواقع الافتراضي
+            في التعليم من خلال نموذج منخفض التكلفة، يربط التكنولوجيا
+            بالاستكشاف العلمي ويمنح المتعلم منظوراً مختلفاً للمعرفة.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#concept" class="button button-primary">اكتشف جوهر الابتكار ✦</a>
+            <a href="build-your-vr.html" class="button button-outline">اكتشف طريقة التصنيع</a>
+        </div>
+
+    </div>
+
+    <div class="visual">
+        <div class="glow-circle"></div>
+
+        <div class="innovation-core">
+            <div class="core-icon">🥽</div>
+            <h3>VR EDU LAB</h3>
+            <p style="color:#d4e6ff;margin-top:7px;">ابتكار يفتح آفاقاً جديدة</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- CONCEPT -->
+
+<section id="concept">
+
+    <div class="section-head">
+        <div class="section-tag">THE IDEA BEHIND THE INNOVATION</div>
+        <h2>ما وراء <span class="gradient">فكرة الابتكار؟</span></h2>
+        <p>
+            لا تكمن قيمة المشروع في الأداة وحدها، بل في الطريقة التي
+            يوظّف بها التكنولوجيا لمعالجة تحدٍّ تعليمي حقيقي.
+        </p>
+    </div>
+
+    <div class="concept">
+
+        <div class="concept-main">
+            <h3>من الإمكانات البسيطة إلى تجربة مختلفة</h3>
+
+            <p>
+                يقوم المشروع على تصميم نموذج لنظارة واقع افتراضي باستعمال
+                مواد بسيطة ومتاحة، مع توظيف الهاتف الذكي لعرض محتويات
+                تعليمية بصرية متوافقة مع النظارة.
+                ويهدف هذا التوجه إلى استكشاف إمكانية تقريب المفاهيم العلمية
+                المجردة من المتعلم، عبر المشاهدة والتصور والاستكشاف،
+                دون اشتراط تجهيزات تكنولوجية مرتفعة التكلفة.
+            </p>
+        </div>
+
+        <div class="concept-side">
+
+            <div class="concept-item">
+                <div class="icon">💡</div>
+                <div>
+                    <h4>فكرة مبتكرة</h4>
+                    <p>إعادة توظيف أدوات بسيطة لخدمة هدف تربوي.</p>
+                </div>
+            </div>
+
+            <div class="concept-item">
+                <div class="icon">📱</div>
+                <div>
+                    <h4>تكنولوجيا متاحة</h4>
+                    <p>الاستفادة من الهاتف الذكي في تشغيل التجربة.</p>
+                </div>
+            </div>
+
+            <div class="concept-item">
+                <div class="icon">🔬</div>
+                <div>
+                    <h4>هدف علمي</h4>
+                    <p>دعم استيعاب بعض المفاهيم العلمية المجردة.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PILLARS -->
+
+<section>
+
+    <div class="section-head">
+        <div class="section-tag">OUR INNOVATION PILLARS</div>
+        <h2>ثلاث ركائز تصنع <span class="gradient">الفرق</span></h2>
+        <p>
+            يرتكز الابتكار في مشروعنا على ثلاثة أبعاد متكاملة،
+            تجمع بين الحل التقني والغاية التربوية.
+        </p>
+    </div>
+
+    <div class="pillars">
+
+        <div class="pillar">
+            <div class="pillar-icon">⚙️</div>
+            <h3>الابتكار التقني</h3>
+            <p>
+                تصميم نموذج مبسط لنظارة واقع افتراضي يعتمد على الهاتف الذكي
+                ومواد أولية بسيطة، مع مراعاة متطلبات العرض والمشاهدة.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">🎓</div>
+            <h3>الابتكار التربوي</h3>
+            <p>
+                توظيف المحتويات البصرية والبيئات الغامرة لدعم تدريس العلوم،
+                ومساعدة المتعلمين على تصور الظواهر والمفاهيم المجردة.
+            </p>
+        </div>
+
+        <div class="pillar">
+            <div class="pillar-icon">🌍</div>
+            <h3>الابتكار الاقتصادي</h3>
+            <p>
+                البحث عن بديل منخفض التكلفة يتيح استكشاف توظيف الواقع
+                الافتراضي في السياقات التعليمية ذات الإمكانات المحدودة.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRANSFORMATION -->
+
+<section>
+
+    <div class="section-head">
+        <div class="section-tag">A NEW LEARNING PERSPECTIVE</div>
+        <h2>من التلقّي إلى <span class="gradient">الاستكشاف</span></h2>
+        <p>
+            يسعى المشروع إلى توسيع طرق تقديم المعرفة العلمية،
+            وإضافة بعد بصري واستكشافي إلى الممارسات التعليمية.
+        </p>
+    </div>
+
+    <div class="transformation">
+
+        <div class="transform-box old-way">
+            <div class="big-icon">📖</div>
+            <h3>التعلّم التقليدي</h3>
+            <p>
+                الاعتماد على الشرح اللفظي والرسوم والصور الثابتة
+                لتقديم بعض المفاهيم العلمية المجردة.
+            </p>
+        </div>
+
+        <div class="transform-arrow">←</div>
+
+        <div class="transform-box new-way">
+            <div class="big-icon">🥽</div>
+            <h3>تجربة تعلّم غامرة</h3>
+            <p>
+                إتاحة مشاهدة محتويات بصرية متوافقة مع الواقع الافتراضي،
+                بما يدعم التصور والاستكشاف والفهم.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section>
+
+    <div class="section-head">
+        <div class="section-tag">FROM IDEA TO REALITY</div>
+        <h2>رحلة الابتكار <span class="gradient">خطوة بخطوة</span></h2>
+        <p>
+            يمر المشروع بمراحل مترابطة لتحويل الفكرة إلى نموذج
+            قابل للتجربة والتوظيف في سياق تعليمي.
+        </p>
+    </div>
+
+    <div class="process">
+
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>تحديد الحاجة</h3>
+            <p>
+                الانطلاق من صعوبات استيعاب بعض المفاهيم العلمية
+                المجردة لدى متعلمي المرحلة الابتدائية.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>تصميم النموذج</h3>
+            <p>
+                اختيار المواد المناسبة وتطوير نموذج نظارة
+                واقع افتراضي منخفض التكلفة.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>إعداد التجربة</h3>
+            <p>
+                اختيار محتويات علمية بصرية وتجهيزها
+                للعرض بما يتوافق مع النموذج.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">04</div>
+            <h3>التوظيف والتقييم</h3>
+            <p>
+                استكشاف إمكانية استخدام النموذج في وضعيات تعليمية
+                وتقييم أثره وفق منهجية البحث المعتمدة.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section>
+
+    <div class="final-banner">
+
+        <div class="section-tag">THE FUTURE OF LEARNING</div>
+
+        <h2>
+            الابتكار لا يحتاج دائماً إلى إمكانات ضخمة...
+            <span class="gradient">بل إلى فكرة ذكية!</span>
+        </h2>
+
+        <p>
+            VR EDU LAB هو محاولة لتحويل البساطة إلى فرصة،
+            والتكنولوجيا إلى وسيلة تربوية، والتعلّم إلى تجربة
+            تفتح أمام المتعلم آفاقاً جديدة للاكتشاف.
+        </p>
+
+        <a href="build-your-vr.html" class="button button-primary">
+            اكتشف كيف نصنع النظارة ✦
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-logo">VR EDU LAB</div>
+
+    <p>ادخل عالم التعلّم... واكتشف المعرفة من منظور جديد.</p>
+
+    <p>الابتكار التقني في خدمة التعلّم العلمي.</p>
+
+    <p style="margin-top:20px;font-size:12px;">
+        © 2026 VR EDU LAB — جميع الحقوق محفوظة
+    </p>
+
+</footer>
+
+</body>
+</html>
